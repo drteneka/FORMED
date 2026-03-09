@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMED | The Inner Work Blueprint for Christian Leaders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sage: #7C9E8A;
+  --sage-light: #A8C4B0;
+  --sage-dark: #4E7260;
+  --cream: #F5F0E8;
+  --warm-white: #FDFAF5;
+  --charcoal: #242424;
+  --charcoal-mid: #3A3A3A;
+  --gold: #B8975A;
+  --gold-light: #D4B57E;
+  --blush: #EDE5D8;
+  --muted: #7A7065;
+  --deep: #1A1A1A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--deep);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ─── GRAIN OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  position: relative;
+  overflow: hidden;
+  background: var(--deep);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 80%, rgba(78,114,96,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 20%, rgba(184,151,90,0.1) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 50% at 50% 50%, rgba(124,158,138,0.06) 0%, transparent 70%);
+}
+
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-lines::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -5%;
+  width: 1px;
+  height: 140%;
+  background: linear-gradient(to bottom, transparent, rgba(184,151,90,0.15), transparent);
+  transform: rotate(-8deg);
+}
+.hero-lines::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: 8%;
+  width: 1px;
+  height: 140%;
+  background: linear-gradient(to bottom, transparent, rgba(124,158,138,0.08), transparent);
+  transform: rotate(-8deg);
+}
+
+.nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.nav-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: rgba(245,240,232,0.6);
+}
+.nav-brand span { color: var(--gold); }
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 60px 80px;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease both;
+}
+.eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+.eyebrow-text {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.hero-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 300;
+  line-height: 0.95;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease 0.1s both;
+}
+.hero-headline .line1 { display: block; color: var(--cream); }
+.hero-headline .line2 { display: block; font-style: italic; color: var(--sage-light); margin-top: 8px; }
+.hero-headline .line3 { 
+  display: block; 
+  color: rgba(245,240,232,0.5); 
+  font-size: 0.25em; 
+  font-weight: 300; 
+  letter-spacing: 2px; 
+  margin-top: 24px; 
+  font-style: normal; 
+  font-family: 'Jost', sans-serif; 
+  text-transform: uppercase; 
+}
+
+.hero-sub {
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(245,240,232,0.55);
+  max-width: 560px;
+  margin-bottom: 48px;
+  font-weight: 300;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+.hero-sub strong { color: rgba(245,240,232,0.85); font-weight: 500; }
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  animation: fadeUp 0.8s ease 0.3s both;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--gold);
+  color: var(--deep);
+  padding: 18px 36px;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 1px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(184,151,90,0.2);
+}
+.btn-primary .arrow {
+  font-size: 14px;
+  transition: transform 0.3s;
+}
+.btn-primary:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ─── PROBLEM SECTION ─── */
+.problem {
+  background: linear-gradient(to bottom, var(--deep), #0f0f0f);
+  padding: 120px 60px;
+  position: relative;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+.problem-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.section-eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--sage);
+}
+.section-eyebrow-text {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 32px;
+  color: var(--cream);
+}
+.section-title em {
+  font-style: italic;
+  color: var(--sage-light);
+}
+
+.problem-highlight {
+  background: rgba(124,158,138,0.05);
+  border-left: 2px solid var(--sage);
+  padding: 32px 40px;
+  margin: 40px 0;
+  font-size: 19px;
+  line-height: 1.7;
+  color: rgba(245,240,232,0.85);
+  font-weight: 400;
+}
+
+.problem-text {
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(245,240,232,0.55);
+  margin-bottom: 24px;
+}
+
+/* ─── PILLARS ─── */
+.pillars {
+  background: linear-gradient(to bottom, #1a1a1a, #252621, #1a1a1a);
+  padding: 120px 60px;
+  position: relative;
+}
+.pillars::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(124,158,138,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.pillars-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pillars-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.pillars-grid {
+  display: grid;
+  gap: 48px;
+}
+
+.pillar-card {
+  background: rgba(245,240,232,0.04);
+  border: 1px solid rgba(124,158,138,0.2);
+  padding: 56px;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pillar-card:hover {
+  background: rgba(245,240,232,0.06);
+  border-color: rgba(124,158,138,0.35);
+  transform: translateY(-4px);
+}
+
+.pillar-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px;
+  font-weight: 300;
+  color: rgba(184,151,90,0.15);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.pillar-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.pillar-subtitle {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--sage-light);
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+
+.pillar-description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(245,240,232,0.55);
+  margin-bottom: 28px;
+}
+
+.pillar-deliverables {
+  background: rgba(184,151,90,0.03);
+  border-left: 2px solid var(--gold);
+  padding: 20px 24px;
+  margin: 28px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(245,240,232,0.65);
+}
+.pillar-deliverables strong {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.pillar-outcome {
+  background: rgba(78,114,96,0.1);
+  border: 1px solid rgba(124,158,138,0.15);
+  padding: 28px;
+  margin-top: 28px;
+}
+.pillar-outcome-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.pillar-outcome-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(245,240,232,0.75);
+  margin-bottom: 16px;
+}
+.pillar-process {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(245,240,232,0.5);
+}
+
+/* ─── INVESTMENT ─── */
+.investment {
+  background: linear-gradient(to bottom, #0f0f0f, var(--deep));
+  padding: 120px 60px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+.investment-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.investment-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.investment-features {
+  margin: 48px 0 64px;
+}
+.investment-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 16px;
+  color: rgba(245,240,232,0.65);
+}
+.investment-feature::before {
+  content: '→';
+  color: var(--gold);
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+.price-block {
+  background: rgba(124,158,138,0.02);
+  border: 1px solid rgba(124,158,138,0.1);
+  padding: 56px;
+  text-align: center;
+  margin: 64px 0;
+}
+
+.price-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 16px;
+}
+
+.price-options {
+  display: grid;
+  gap: 16px;
+  margin: 32px 0;
+}
+.price-option {
+  background: rgba(184,151,90,0.03);
+  border: 1px solid rgba(184,151,90,0.1);
+  padding: 24px;
+  font-size: 16px;
+  color: rgba(245,240,232,0.75);
+}
+.price-option strong {
+  color: var(--gold);
+  font-size: 24px;
+  margin-right: 12px;
+}
+
+/* ─── FOR YOU ─── */
+.foryou {
+  background: var(--deep);
+  padding: 120px 60px;
+}
+
+.foryou-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.foryou-list {
+  margin-top: 48px;
+  display: grid;
+  gap: 28px;
+}
+
+.foryou-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px;
+  background: rgba(124,158,138,0.02);
+  border: 1px solid rgba(124,158,138,0.08);
+  transition: all 0.3s;
+}
+.foryou-item:hover {
+  background: rgba(124,158,138,0.04);
+  border-color: rgba(124,158,138,0.15);
+}
+.foryou-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--sage);
+  flex-shrink: 0;
+  position: relative;
+  margin-top: 2px;
+}
+.foryou-check::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--sage);
+  font-size: 14px;
+}
+.foryou-text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(245,240,232,0.65);
+}
+
+/* ─── CTA ─── */
+.cta {
+  background: linear-gradient(135deg, rgba(78,114,96,0.15) 0%, rgba(124,158,138,0.05) 100%);
+  padding: 120px 60px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.cta-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 28px;
+  color: var(--cream);
+}
+.cta-title em {
+  font-style: italic;
+  color: var(--sage-light);
+}
+
+.cta-text {
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(245,240,232,0.6);
+  margin-bottom: 48px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--deep);
+  padding: 80px 60px 40px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+
+.footer-credentials {
+  font-size: 14px;
+  color: rgba(245,240,232,0.4);
+  margin-bottom: 8px;
+}
+
+.footer-tagline {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--gold);
+  margin-top: 32px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .nav,
+  .hero-content,
+  .problem,
+  .pillars,
+  .investment,
+  .foryou,
+  .cta {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  
+  .pillar-card {
+    padding: 36px 28px;
+  }
+  
+  .price-block {
+    padding: 36px 28px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  
+  <nav class="nav">
+    <div class="nav-brand">Dr. Teneka Miles · <span>FORMED</span></div>
+  </nav>
+  
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <div class="eyebrow-text">The Inner Work Blueprint</div>
+    </div>
+    
+    <h1 class="hero-headline">
+      <span class="line1">FORMED</span>
+      <span class="line2">For Christian Leaders, CEOs & Entrepreneurs</span>
+      <span class="line3">You don't have to compromise other areas of your life to lead well.</span>
+    </h1>
+    
+    <p class="hero-sub">
+      You've built the business. You're leading the team. From the outside, it looks like success. <strong>But internally? How are you really doing?</strong>
+    </p>
+    
+    <div class="hero-cta-group">
+      <a href="https://api.leadconnectorhq.com/widget/bookings/ogc-strategy-09635aa3-571d-404a-839f-fe23230a578f-bd0dc999-cc98-4c3c-ae75-25962014f1c0" class="btn-primary">
+        Book Discovery Call <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROBLEM ─── -->
+<section class="problem">
+  <div class="problem-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-text">The Truth</div>
+      </div>
+      <h2 class="section-title">Here's What <em>No One's Telling You</em></h2>
+      
+      <div class="problem-highlight">
+        Your struggles aren't just SPIRITUAL; they're mental, emotional, but more importantly they are neurological.
+      </div>
+      
+      <p class="problem-text">
+        The pressure building inside that has nowhere to go. The shame you can't shake. The same destructive reactions you keep repeating. The gap between who you're supposed to be and who you are when no one's watching. You've tried more prayer, more discipline, more hustle; and you're still fighting a war no one sees.
+      </p>
+      
+      <p class="problem-text">
+        You've been living and leading from trauma patterns stored in your nervous system. From core lies you didn't know were there. From a false identity that keeps you constantly needing more to feel successful. And no amount of spiritual discipline can fix what's been wired into your brain.
+      </p>
+      
+      <div class="problem-highlight" style="border-left-color: var(--gold);">
+        You need deep inner work before everything external collapses.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOLUTION ─── -->
+<section class="pillars">
+  <div class="pillars-inner">
+    <div class="pillars-header reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-text">The Solution</div>
+      </div>
+      <h2 class="section-title">Introducing: <em>FORMED</em></h2>
+      <p class="problem-text" style="max-width: 700px; margin: 32px auto 0; text-align: center;">
+        FORMED is a neuro-faith leadership formation intensive designed to help leaders overcome their blind spots and private internal struggles and start living and leading from wholeness instead of managed dysfunction.
+      </p>
+    </div>
+    
+    <div style="margin-top: 80px;">
+      <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; text-align: center; color: var(--sage-light); margin-bottom: 64px;" class="reveal">The Four Pillars of Transformation</h3>
+      
+      <div class="pillars-grid">
+        <!-- PILLAR 1 -->
+        <div class="pillar-card reveal">
+          <div class="pillar-num">01</div>
+          <h3 class="pillar-title">DISCOVERY & IDENTITY FORMATION</h3>
+          <p class="pillar-subtitle">Leading From Who God Says You Are</p>
+          <p class="pillar-description">
+            Identify what's been forming you, what's blocking you, and why inner transformation is essential before outer expansion. Clarify identity rooted in Christ: who you are beneath what you do, achieve, or accomplish.
+          </p>
+          <div class="pillar-deliverables">
+            <strong>You'll receive</strong>
+            Relational Roots Map • Identity Assessment • False Identity Anchor Audit • Vision Clarity Document • Baseline Nervous System Profile
+          </div>
+          <div class="pillar-outcome">
+            <div class="pillar-outcome-label">Outcome: Clarity</div>
+            <div class="pillar-outcome-text">Understanding where you are, what's blocking you, and why transformation is essential.</div>
+            <div class="pillar-process">
+              Map your relational roots to understand how family systems formed your leadership identity. Assess the difference between who God says you are and who you've had to become. Audit the false anchors tying your worth to performance and achievement. Clarify your vision: who you are, why you're here, and what's blocking you from living aligned. Establish your nervous system baseline to see where trauma and stress live in your body.
+            </div>
+          </div>
+        </div>
+        
+        <!-- PILLAR 2 -->
+        <div class="pillar-card reveal">
+          <div class="pillar-num">02</div>
+          <h3 class="pillar-title">UPROOT: NERVOUS SYSTEM & SOUL STEWARDSHIP</h3>
+          <p class="pillar-subtitle">Learning to Lead From Regulation, Not Survival</p>
+          <p class="pillar-description">
+            Uproot trauma patterns, core lies, and shame responses driving survival-based leadership. Begin the embodied work of releasing what's been destroying you from the inside.
+          </p>
+          <div class="pillar-deliverables">
+            <strong>You'll receive</strong>
+            Trauma Timeline • Core Belief Inventory • Pattern Breaker Journal • Nervous System Regulation Toolkit
+          </div>
+          <div class="pillar-outcome">
+            <div class="pillar-outcome-label">Outcome: Awareness & Release</div>
+            <div class="pillar-outcome-text">Seeing the full landscape of what's been rooted in you and initiating nervous system healing.</div>
+            <div class="pillar-process">
+              Map your trauma timeline to connect past wounds with current leadership patterns. Inventory the core lies driving your decisions and replace them with biblical truth. Journal your triggers and reactive patterns to break the cycle. Learn practical regulation tools to calm your nervous system and live and lead from rest instead of survival mode.
+            </div>
+          </div>
+        </div>
+        
+        <!-- PILLAR 3 -->
+        <div class="pillar-card reveal">
+          <div class="pillar-num">03</div>
+          <h3 class="pillar-title">PLANTING & BUILDING: INNER ALIGNMENT</h3>
+          <p class="pillar-subtitle">Discerning What to Carry and What to Release</p>
+          <p class="pillar-description">
+            Rebuild the inner man so leadership flows from alignment, not overextension. Replace core lies with Christ-centered truth and rewire neural pathways through Scripture-integrated practices.
+          </p>
+          <div class="pillar-deliverables">
+            <strong>You'll receive</strong>
+            New Identity Covenant • Daily Transformation Practices • Repair Scripts Pack • Secure Connection Blueprint
+          </div>
+          <div class="pillar-outcome">
+            <div class="pillar-outcome-label">Outcome: Transformation & Integration</div>
+            <div class="pillar-outcome-text">New neural pathways and spiritual identity embodied in daily life and leadership.</div>
+            <div class="pillar-process">
+              Establish your identity covenant rooted in who God says you are. Build daily practices that integrate prayer, somatic work, and relational rhythms into your life. Learn repair scripts to heal relationships and lead from wholeness. Create a blueprint for secure, healthy connections that reflect Christ-centered leadership.
+            </div>
+          </div>
+        </div>
+        
+        <!-- PILLAR 4 -->
+        <div class="pillar-card reveal">
+          <div class="pillar-num">04</div>
+          <h3 class="pillar-title">STEWARDING: FORMED LEADERSHIP & SUSTAINABLE IMPACT</h3>
+          <p class="pillar-subtitle">Embodying Leadership That Lasts</p>
+          <p class="pillar-description">
+            Equip yourself to steward wholeness, expand impact, and build legacy rooted in transformed identity. Learn to lead for the long haul without burning out or self-destructing.
+          </p>
+          <div class="pillar-deliverables">
+            <strong>You'll receive</strong>
+            Personal Sustainability Plan • Legacy Vision Statement • Community & Relational Anchors • Continued Coaching Framework
+          </div>
+          <div class="pillar-outcome">
+            <div class="pillar-outcome-label">Outcome: Sustainable Wholeness</div>
+            <div class="pillar-outcome-text">A regulated leader capable of carrying influence without burnout, creating legacy instead of chasing success.</div>
+            <div class="pillar-process">
+              Build your sustainability plan with practices, rhythms, and boundaries that prevent regression. Define your legacy vision: the impact you'll create and the calling you'll steward beyond your lifetime. Establish relational anchors and community support for ongoing accountability and formation. Access continued coaching for deeper work and expanded capacity as you lead from wholeness.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── INVESTMENT ─── -->
+<section class="investment">
+  <div class="investment-inner">
+    <div class="investment-header reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-text">What You Get</div>
+      </div>
+      <h2 class="section-title">12-Week <em>Private Intensive</em></h2>
+    </div>
+    
+    <div class="investment-features reveal">
+      <div class="investment-feature">Weekly 1-to-1 sessions with Dr. Teneka G. Miles, LCSW</div>
+      <div class="investment-feature">All four pillars, fully customized to your specific struggles</div>
+      <div class="investment-feature">Complete deliverable suite (12+ assessment tools, practices, and frameworks)</div>
+      <div class="investment-feature">Voxer access between sessions for ongoing support</div>
+      <div class="investment-feature">Community and relational anchoring for sustained transformation</div>
+    </div>
+    
+    <div class="price-block reveal">
+      <div class="price-label">Investment</div>
+      <div class="price-options">
+        <div class="price-option"><strong>$5,000</strong> (paid in full)</div>
+        <div class="price-option"><strong>$5,250</strong> ($2,625 — 1st of first month & third month — 2 payments)</div>
+        <div class="price-option"><strong>$5,500</strong> ($1,375 — 1st of each month — 4 payments)</div>
+        <div class="price-option"><strong>$6,000</strong> ($750 — 1st and 15th of each month — 8 payments)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOR YOU ─── -->
+<section class="foryou">
+  <div class="foryou-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-text">This Is For You If</div>
+      </div>
+      <h2 class="section-title">You're Ready to <em>Stop Performing</em><br>and Start Healing</h2>
+    </div>
+    
+    <div class="foryou-list">
+      <div class="foryou-item reveal">
+        <div class="foryou-check"></div>
+        <div class="foryou-text">You're succeeding publicly while failing privately in the relationships that matter most</div>
+      </div>
+      <div class="foryou-item reveal">
+        <div class="foryou-check"></div>
+        <div class="foryou-text">You've built external success but your internal foundation is cracking</div>
+      </div>
+      <div class="foryou-item reveal">
+        <div class="foryou-check"></div>
+        <div class="foryou-text">You're secretly struggling with rage, shame, anxiety, or destructive patterns</div>
+      </div>
+      <div class="foryou-item reveal">
+        <div class="foryou-check"></div>
+        <div class="foryou-text">You've tried every spiritual solution and you're still losing the battle</div>
+      </div>
+      <div class="foryou-item reveal">
+        <div class="foryou-check"></div>
+        <div class="foryou-text">You know you need deep inner work before everything external collapses</div>
+      </div>
+      <div class="foryou-item reveal">
+        <div class="foryou-check"></div>
+        <div class="foryou-text">You're ready to stop performing and start healing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta">
+  <div class="cta-inner reveal">
+    <h2 class="cta-title">The Truth About <em>Where You Are</em></h2>
+    <p class="cta-text">
+      The internal war you're fighting will eventually show up externally, if it already hasn't. You can address it now through intentional formation work, or you can wait until a collapse forces your hand. FORMED is for leaders who choose to do the work before they lose what matters most.
+    </p>
+    <a href="https://api.leadconnectorhq.com/widget/bookings/ogc-strategy-09635aa3-571d-404a-839f-fe23230a578f-bd0dc999-cc98-4c3c-ae75-25962014f1c0" class="btn-primary" style="font-size: 11px; padding: 20px 48px;">
+      Book Your Confidential Discovery Call <span class="arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="reveal">
+    <div class="footer-name">Dr. Teneka G. Miles, LCSW</div>
+    <div class="footer-credentials">Neuropsychotherapist | Facilitator</div>
+    <div class="footer-credentials">15+ Years Clinical Practice | 25+ Years Ministry Experience</div>
+    <div class="footer-credentials">Covenant Counseling Services, LLC</div>
+    <div class="footer-tagline">"Heal Deeply. Live and Lead Well."</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
